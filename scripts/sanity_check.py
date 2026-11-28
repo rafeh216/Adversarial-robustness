@@ -137,9 +137,9 @@ def _benchmark_iteration(
 
 
 def main() -> None:
-    # ── Load config ───────────────────────────────────────────────────
+    # -- Load config ---------------------------------------------------
     cfg_path = PROJECT_ROOT / "configs" / "base.yaml"
-    with open(cfg_path) as f:
+    with open(cfg_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
     seed = cfg["seeds"][0]

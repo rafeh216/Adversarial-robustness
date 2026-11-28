@@ -50,14 +50,14 @@ class CSVLogger:
     def _ensure_header(self) -> None:
         """Write the CSV header if the file does not exist yet."""
         if not self.path.exists():
-            with open(self.path, "w", newline="") as f:
+            with open(self.path, "w", encoding="utf-8", newline="") as f:
                 writer = csv.DictWriter(f, fieldnames=_FIELDNAMES)
                 writer.writeheader()
 
     # ----------------------------------------------------------------
     def log(self, row: Dict[str, Any]) -> None:
-        """Append a single row (dict whose keys ⊆ ``_FIELDNAMES``)."""
-        with open(self.path, "a", newline="") as f:
+        """Append a single row (dict whose keys <= _FIELDNAMES)."""
+        with open(self.path, "a", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=_FIELDNAMES)
             writer.writerow({k: row.get(k, "") for k in _FIELDNAMES})
 
