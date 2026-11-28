@@ -1,0 +1,49 @@
+# ═══════════════════════════════════════════════════════════════════════
+# Base configuration — Adversarial Robustness Study (CIFAR-10)
+# ═══════════════════════════════════════════════════════════════════════
+
+# ── Data ──────────────────────────────────────────────────────────────
+data_dir: "data"
+batch_size: 128
+num_workers: 2            # Windows-safe; increase on Linux
+val_split: 5000
+
+# ── Model ─────────────────────────────────────────────────────────────
+model: "resnet18"
+num_classes: 10
+
+# ── Training ──────────────────────────────────────────────────────────
+epochs: 60
+optimizer:
+  name: "sgd"
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  nesterov: true
+
+scheduler:
+  name: "cosine"
+  warmup_epochs: 5        # linear warmup before cosine decay
+  T_max: 55               # cosine period = epochs - warmup_epochs
+  eta_min: 0.0
+
+# ── Reproducibility ──────────────────────────────────────────────────
+seeds: [0, 1, 2]
+
+# ── Mixed precision ──────────────────────────────────────────────────
+amp: true
+
+# ── Paths ─────────────────────────────────────────────────────────────
+checkpoint_dir: "checkpoints"
+results_dir: "results"
+
+# ── Attack (reserved for later prompts) ──────────────────────────────
+attack:
+  epsilon: 0.03137255     # 8/255
+  pgd:
+    steps: 10
+    step_size: 0.00784314 # 2/255
+    random_start: true
+
+# ── Defense (reserved for later prompts) ─────────────────────────────
+defense: {}
