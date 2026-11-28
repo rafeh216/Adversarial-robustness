@@ -1,4 +1,4 @@
-"""Device auto-detection and backend-agnostic helpers (XPU -> CUDA -> CPU)."""
+"""Device auto-detection and backend-agnostic helpers (CUDA / CPU / safe XPU)."""
 
 from __future__ import annotations
 
@@ -6,19 +6,36 @@ from typing import Optional, Tuple
 
 import torch
 
+_XPU_CONV_TESTED: Optional[bool] = None
+
 
 def is_xpu_available() -> bool:
-    """Return True if PyTorch XPU backend is present and has a device."""
-    return hasattr(torch, "xpu") and torch.xpu.is_available()
+    """Return True if PyTorch XPU is present and passes a tiny Conv2d test."""
+    global _XPU_CONV_TESTED
+    if _XPU_CONV_TESTED is not None:
+        return _XPU_CONV_TESTED
+
+    if not (hasattr(torch, "xpu") and torch.xpu.is_available()):
+        _XPU_CONV_TESTED = False
+        return False
+
+    try:
+        x = torch.randn(1, 3, 8, 8, device="xpu")
+        conv = torch.nn.Conv2d(3, 4, kernel_size=3, padding=1).to("xpu")
+        _ = conv(x)
+        torch.xpu.synchronize()
+        _XPU_CONV_TESTED = True
+    except Exception:
+        _XPU_CONV_TESTED = False
+
+    return _XPU_CONV_TESTED
 
 
 def get_device(device_pref: str = "auto") -> torch.device:
-    """Return the selected or best available device (XPU -> CUDA -> CPU).
+    """Return the selected or best available device.
 
-    Parameters
-    ----------
-    device_pref : str
-        One of ``"auto"``, ``"xpu"``, ``"cuda"``, or ``"cpu"``.
+    In 'auto' mode, XPU is only selected if a tiny Conv2d forward succeeds;
+    otherwise it falls back to CUDA, then CPU.
     """
     pref = (device_pref or "auto").lower()
 
@@ -31,7 +48,7 @@ def get_device(device_pref: str = "auto") -> torch.device:
             device = torch.device("cpu")
     elif pref == "xpu":
         if not is_xpu_available():
-            raise RuntimeError("Requested device 'xpu', but torch.xpu is not available.")
+            raise RuntimeError("Requested device 'xpu', but torch.xpu failed or is unavailable.")
         device = torch.device("xpu")
     elif pref == "cuda":
         if not torch.cuda.is_available():
@@ -53,14 +70,14 @@ def get_device(device_pref: str = "auto") -> torch.device:
 
 
 def get_device_type(device: Optional[torch.device] = None) -> str:
-    """Return the device type string (``'xpu'``, ``'cuda'``, or ``'cpu'``)."""
+    """Return the device type string ('xpu', 'cuda', or 'cpu')."""
     if device is None:
         device = get_device("auto")
     return device.type
 
 
 def get_device_info(device: Optional[torch.device] = None) -> Tuple[str, Optional[float]]:
-    """Return ``(device_name, total_memory_gb)`` with graceful fallbacks."""
+    """Return (device_name, total_memory_gb) with graceful fallbacks."""
     if device is None:
         device = get_device("auto")
 
