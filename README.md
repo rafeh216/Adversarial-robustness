@@ -19,9 +19,9 @@ adversarial-study/
 │       ├── seed.py          # Reproducibility (set_seed)
 │       ├── logger.py        # CSV experiment logger
 │       ├── checkpoint.py    # Save/load with resume support
-│       └── device.py        # Auto-detect CUDA / CPU
+│       └── device.py        # Auto-detect XPU -> CUDA -> CPU
 ├── scripts/
-│   └── sanity_check.py      # Verify data, model, GPU in one script
+│   └── sanity_check.py      # Verify data, model, accelerator in one script
 ├── results/                 # CSV logs, figures (committed)
 ├── checkpoints/             # Model checkpoints (gitignored)
 ├── data/                    # CIFAR-10 dataset (gitignored)
@@ -45,8 +45,10 @@ python -m venv .venv
 # Linux / macOS:
 # source .venv/bin/activate
 
-# 2. Install PyTorch with CUDA (adjust cu1xx to match your CUDA version)
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# 2. Install PyTorch + torchvision for Intel Arc XPU:
+pip install torch torchvision --index-url https://download.pytorch.org/whl/xpu
+# (Or for NVIDIA CUDA, e.g. cu124:)
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 
 # 3. Install remaining dependencies
 pip install -r requirements.txt
@@ -70,7 +72,7 @@ model = get_model("resnet18", num_classes=10)
 
 ## Roadmap
 
-1. **Prompt 1** ✅ — Project setup, data loading, ResNet-18, utilities
+1. **Prompt 1** ✅ — Project setup, data loading, ResNet-18, utilities, Intel XPU support
 2. **Prompt 2** — Standard training loop, evaluation, baselines
 3. **Prompt 3** — FGSM & PGD attack implementations
 4. **Prompt 4** — Adversarial training defense

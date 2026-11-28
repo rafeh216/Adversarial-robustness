@@ -2,9 +2,12 @@
 # Base configuration — Adversarial Robustness Study (CIFAR-10)
 # ═══════════════════════════════════════════════════════════════════════
 
+# ── Device ────────────────────────────────────────────────────────────
+device: "auto"            # auto | xpu | cuda | cpu
+
 # ── Data ──────────────────────────────────────────────────────────────
 data_dir: "data"
-batch_size: 128
+batch_size: 128           # configurable (try 64 if shared memory is tight)
 num_workers: 2            # Windows-safe; increase on Linux
 val_split: 5000
 
@@ -32,6 +35,7 @@ seeds: [0, 1, 2]
 
 # ── Mixed precision ──────────────────────────────────────────────────
 amp: true
+amp_dtype: "bfloat16"     # bfloat16 preferred on Intel Arc XPU; float16 + GradScaler on CUDA
 
 # ── Paths ─────────────────────────────────────────────────────────────
 checkpoint_dir: "checkpoints"

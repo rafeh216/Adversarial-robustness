@@ -1,6 +1,5 @@
-# Core deep-learning stack (CUDA)
-torch>=2.0
-torchvision>=0.15
+# Note: torch and torchvision are installed separately for your backend
+# (e.g., Intel XPU or CUDA) — see README.md.
 
 # Scientific computing
 numpy>=1.24
