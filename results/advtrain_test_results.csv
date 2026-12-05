@@ -1,0 +1,3 @@
+exp_name,seed,method,epochs,best_epoch,test_clean_acc,train_time
+advtrain_fgsm,0,fgsm,40,37,83.8900,1779.86
+advtrain_pgd,0,pgd,40,37,81.1500,4990.05
