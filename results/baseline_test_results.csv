@@ -1,0 +1,4 @@
+exp_name,seed,test_acc,test_loss,epochs,train_time
+baseline,0,94.6100,0.205108,60,1298.72
+baseline,1,94.1100,0.218111,60,1291.95
+baseline,2,94.4000,0.212321,60,1292.81
