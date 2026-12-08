@@ -1,0 +1,7 @@
+method,seed,max_epoch,max_val_pgd10_acc,final_val_pgd10_acc,max_drop,catastrophic_overfitting
+fgsm,0,37,45.1000,44.0000,3.6000,False
+fgsm,1,29,44.8000,1.5000,44.7000,True
+fgsm,2,33,44.4000,42.4000,3.4000,False
+pgd,0,35,49.9000,48.6000,3.2000,False
+pgd,1,40,50.3000,50.3000,2.8000,False
+pgd,2,33,49.2000,47.9000,3.0000,False
