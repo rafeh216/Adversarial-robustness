@@ -1,3 +1,7 @@
 exp_name,seed,method,epochs,best_epoch,test_clean_acc,train_time
 advtrain_fgsm,0,fgsm,40,37,83.8900,1779.86
 advtrain_pgd,0,pgd,40,37,81.1500,4990.05
+advtrain_fgsm,1,fgsm,40,29,80.2000,1602.23
+advtrain_fgsm,2,fgsm,40,33,82.1200,1602.43
+advtrain_pgd,1,pgd,40,40,82.2700,4558.97
+advtrain_pgd,2,pgd,40,36,81.3400,4562.39
